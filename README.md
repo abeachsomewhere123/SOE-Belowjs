@@ -10,7 +10,7 @@
 >
 > - **[Standing on the seabed in passthrough](#standing-on-the-seabed-in-passthrough-experimental)**: on headsets with passthrough, landing on the sand shows your real room with the wreck around you at full scale.
 > - **[The sea surface and a dive boat](#the-sea-surface-and-a-dive-boat-vr)**: swim all the way up in VR and you break the surface beside a dive boat on its shot line.
-> - **[Passing an AR headset around](#passing-an-ar-headset-around)**: tunable session recovery, so a headset handed from person to person at a dive shop or museum keeps its AR session, plus [how to clear the headset's boundary](#walking-round-a-table-in-ar-quest) so people can walk right round a wreck on a table.
+> - **[Passing an AR headset around](#passing-an-ar-headset-around)**: tunable session recovery, so a headset handed from person to person at a dive shop or museum keeps its AR session, plus [how our site puts a wreck on a table](#putting-the-wreck-on-a-table-in-ar) with the controllers and [how to clear the headset's boundary](#walking-round-a-table-in-ar-quest) so people can walk right round a wreck on a table.
 >
 > The VR features are off by default and the AR recovery defaults match upstream, so the fork behaves exactly like BelowJS 1.9.1 until you change them.
 >
@@ -322,6 +322,29 @@ new ModelViewer('#container', {
 
 No frames while the headset is off is normal and never counts as a stall. VR sessions are not ended by BelowJS at all; the headset itself may end either kind when it goes to sleep.
 
+### Putting the Wreck on a Table in AR
+On [our site](https://3dwrecks.southernoceanexploration.com) the AR view stands the wreck on a real table as a scale model you can walk round. This is site code built on top of BelowJS, not part of the library: BelowJS starts AR without asking for surfaces and has no controller placement.
+
+**Controls (Quest controllers):**
+
+| Control | What it does |
+| --- | --- |
+| Point a controller at a table | A ray and a ring show where it lands; detected tables are outlined |
+| Trigger | Put the wreck on that table, or move it to another one |
+| Thumbstick left / right | Turn the wreck |
+| Thumbstick forward / back | Make it bigger / smaller, still standing on the table |
+| Thumbstick click | Fade between the wreck and the then-and-now reconstruction, where a wreck has one |
+| Look at the button on your right wrist for 2 seconds | Leave AR (the headset's menu button works too) |
+
+A label above the controller says what to do next, and after a hand-over a **Back into AR** button takes the next person straight back in.
+
+**How it works, in outline:**
+
+- **Finding tables.** AR is started with `plane-detection` and `hit-test` as optional features. Horizontal planes the headset labels `table`, or that sit well above the floor, count as tables. Without a room scan (Space Setup on a Quest), the trigger falls back to a hit test and puts the wreck on whatever flat surface the ray meets, at a fixed size.
+- **Fitting.** On a known table the wreck is turned to line its length up with the table's and scaled to fill most of the tabletop. Its lowest point sits on the surface, so the scan should be levelled first (we fit a plane to the seabed; see [then-and-now](docs/then-and-now.md)).
+- **Staying put.** Each placement gets a WebXR anchor (the `anchors` optional feature), and every frame the wreck follows the anchor's position and any turn of the space. Without anchors, the reference space's `reset` event is used instead. This is what keeps the wreck on the table after the headset is taken off and put back on.
+- **No accidental moves.** BelowJS's hand gestures are turned off on the AR page, so only the controllers move the wreck, and the exit is gaze only because people passing a headset around often hold both controllers together.
+
 ### Walking Round a Table in AR (Quest)
 If AR pauses or a circle appears when you step a metre or so from where you started, that is the headset's boundary, not BelowJS. A web page has no control over it: native apps can declare themselves boundaryless, but Quest Browser gives WebXR pages no such option. It has to be changed on the headset, in one of three ways.
 
@@ -338,7 +361,7 @@ If AR pauses or a circle appears when you step a metre or so from where you star
 
 After any of these, close Quest Browser fully and reopen it before starting AR; a session that was already open can keep the old boundary. If the circle still appears with the boundary switched off, `boundary status` shows whether the setting has quietly reverted.
 
-With no boundary, nothing warns the wearer about furniture, walls or people, so keep a clear area round the table and have someone stand by. Stepping outside a roomscale boundary pauses the session the same way taking the headset off does, so pair this with the [hand-over settings](#passing-an-ar-headset-around) above to keep the session through it. On our site the wreck is also held on the table with a WebXR anchor (the `anchors` optional feature), so it stays put while the wearer walks round, takes the headset off or re-centres.
+With no boundary, nothing warns the wearer about furniture, walls or people, so keep a clear area round the table and have someone stand by. Stepping outside a roomscale boundary pauses the session the same way taking the headset off does, so pair this with the [hand-over settings](#passing-an-ar-headset-around) above to keep the session through it. On our site a WebXR anchor also keeps the wreck on the table while the wearer walks round, takes the headset off or re-centres (see [Putting the Wreck on a Table in AR](#putting-the-wreck-on-a-table-in-ar)).
 
 ### 3D Tiles (Experimental)
 BelowJS can stream 3D Tiles datasets for large environments. Tilesets still require a `tileset.json` root plus streamed tile content hosted alongside it. Point a model at the `tileset.json` and set `type: 'tileset'`:
