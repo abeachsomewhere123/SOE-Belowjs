@@ -1,0 +1,71 @@
+{
+  "name": "belowjs",
+  "version": "1.9.1-soe.2",
+  "description": "A modular Three.js library for creating immersive underwater/dive model viewers with VR support",
+  "main": "dist/belowjs.js",
+  "module": "dist/belowjs.js",
+  "style": "dist/belowjs.css",
+  "type": "module",
+  "scripts": {
+    "dev": "vite serve --open examples/basic/",
+    "dev:basic": "vite serve --open examples/basic/",
+    "dev:dragdrop": "vite serve --open examples/dragdrop/",
+    "dev:embed": "vite serve --open examples/embed/",
+    "dev:animation": "vite serve --open examples/animation/",
+    "dev:model-comparison": "vite serve --open examples/model-comparison/",
+    "dev:tileset": "vite serve --open examples/tileset/",
+    "build": "vite build",
+    "preview": "vite preview",
+    "docs:serve": "python -m http.server 8000 --directory docs",
+    "docs:examples": "node docs/copy-examples.js",
+    "prepublishOnly": "npm run build && npm run lint",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:ar-session-recovery": "node scripts/test-ar-session-recovery.mjs",
+    "lint": "eslint src/ vite.config.js",
+    "lint:fix": "eslint src/ vite.config.js --fix"
+  },
+  "keywords": [
+    "threejs",
+    "webxr",
+    "vr",
+    "3d",
+    "underwater",
+    "model-viewer",
+    "webgl"
+  ],
+  "author": "Patrick Morrison",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abeachsomewhere123/SOE-Belowjs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abeachsomewhere123/SOE-Belowjs/issues"
+  },
+  "homepage": "https://github.com/abeachsomewhere123/SOE-Belowjs#readme",
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "^0.5.0",
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "eslint": "^9.33.0",
+    "typedoc": "^0.28.10",
+    "typedoc-plugin-markdown": "^4.8.0",
+    "typescript": "^5.9.2",
+    "vite": "7.1.1",
+    "vitepress": "^1.6.4"
+  }
+}

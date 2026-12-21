@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examples - BelowJS</title>
+    <meta name="description" content="Interactive examples and demos of BelowJS underwater VR viewer">
+    <meta name="theme-color" content="#0d3b66">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="application-name" content="BelowJS">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BelowJS">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#0d3b66">
+
+    <!-- Analytics -->
+    <script defer data-website-id="f1e6105e-4969-4ffb-a3e1-8d18eca197d7"
+        src="https://umami.padmorrison.com/script.js"></script>
+
+    <!-- Site styles -->
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/docs.css">
+    <style>
+        iframe {
+            display: block;
+            border: none;
+        }
+
+        .demo-embed {
+            margin: 2rem 0 0.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-embed iframe {
+            width: 100%;
+            height: 500px;
+        }
+
+        .demo-caption {
+            text-align: center;
+            font-size: 0.85em;
+            color: #666;
+            margin: 0.5rem 0 2rem;
+        }
+
+        .example-links {
+            display: flex;
+            gap: 0.75rem;
+            margin: 0.75rem 0 0;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .example-links .button {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none !important;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            background: #f4f7fa;
+            color: #183153 !important;
+            box-shadow: 0 1px 4px rgba(24, 49, 83, 0.07);
+            transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+        }
+
+        .example-links .demo-btn {
+            background: #183153 !important;
+            color: #fff !important;
+        }
+
+        .example-links .guide-btn {
+            background: #059669 !important;
+        }
+
+        .example-links .demo-btn:hover,
+        .example-links .demo-btn:focus {
+            background: #25407a !important;
+            color: #fff !important;
+            box-shadow: 0 2px 8px rgba(24, 49, 83, 0.13);
+        }
+
+        .example-links .source-btn {
+            background: #f4f7fa !important;
+            color: #25407a !important;
+            border: 2px solid #25407a !important;
+        }
+
+        .example-links .source-btn:hover,
+        .example-links .source-btn:focus {
+            background: #e9eef5 !important;
+            color: #183153 !important;
+            border-color: #183153 !important;
+            box-shadow: 0 2px 8px rgba(24, 49, 83, 0.10);
+        }
+
+        .example-note {
+            border-left: 4px solid #0d3b66;
+            padding: 0 0 0 0.8rem;
+            margin: 0.65rem 0 0.75rem;
+        }
+
+        .example-note p {
+            margin: 0;
+            color: #374151;
+            line-height: 1.45;
+        }
+
+        .example-group {
+            margin: 2.5rem 0;
+        }
+
+        .example-list {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 1.25rem;
+        }
+
+        .example-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .example-item h3 {
+            margin: 0 0 0.5rem;
+        }
+
+        .example-item p {
+            margin: 0.5rem 0;
+        }
+
+        .example-command {
+            margin-top: 0.75rem !important;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 640px) {
+            .example-links .button {
+                flex: 1 1 auto;
+                text-align: center;
+            }
+
+            .demo-embed iframe {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-title">BelowJS</a>
+            <div class="nav-links">
+                <a href="installation.html">Installation</a>
+                <a href="examples.html">Examples</a>
+                <a href="guides.html">Guides</a>
+                <a href="implementations.html">Implementations</a>
+                <a href="changelog.html">Changelog</a>
+                <div class="social-links">
+                    <a href="https://github.com/patrick-morrison/belowjs" target="_blank" title="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.npmjs.com/package/belowjs" target="_blank" title="NPM">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0H1.763zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113L5.13 5.323z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-toggle" onclick="toggleMobileNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="nav-mobile" id="nav-mobile">
+        <a href="installation.html">Installation</a>
+        <a href="examples.html">Examples</a>
+        <a href="guides.html">Guides</a>
+        <a href="implementations.html">Implementations</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/patrick-morrison/belowjs" target="_blank" class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            GitHub
+        </a>
+        <a href="https://www.npmjs.com/package/belowjs" target="_blank" class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                    d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0H1.763zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113L5.13 5.323z" />
+            </svg>
+            NPM
+        </a>
+    </div>
+
+    <!-- Page Content -->
+    <div class="docs-container">
+        <div class="docs-content">
+            <h1>Examples</h1>
+            <p>Explore live interactive demos to see BelowJS in action. Take these open examples and have your own site
+                up and running in minutes.</p>
+
+            <div class="demo-embed">
+                <iframe
+                    src="examples/embed/viewer.html?model=../basic/models/unknown.glb&name=SS%20Timaru&credit=WreckSploration&cx=34.226&cy=10.354&cz=2.12&tx=10.959&ty=-1.07&tz=2.247&bg=%23f8f9fa"
+                    frameborder="0" title="BelowJS Embed Demo - SS Timaru 3D Model" loading="lazy">
+                </iframe>
+            </div>
+            <p class="demo-caption">↑ Live embed viewer with measurement tools - SS Timaru (CND4) model. Credit:
+                <a href="https://wrecksploration.au/projects/timaru/" target="_blank">WreckSploration</a></p>
+
+            <section class="example-group" id="implementation-examples">
+                <h2>Implementation examples</h2>
+                <p>These are the examples to copy first. They are small enough to understand quickly and broad enough to
+                    use as the base for your own viewer.</p>
+
+                <div class="example-list">
+                    <article class="example-item">
+                        <h3>Basic Viewer</h3>
+                        <p>Full-featured multi-model viewer with VR support, measurement tools, and dive mode. Copy this
+                            one to make your own viewer; this and a handful of model files is all you need.</p>
+                        <p><strong>Measurement tip:</strong> if a model cannot be scaled reliably yet, set
+                            <code>measurable: false</code> so users do not treat measurements as authoritative.</p>
+                        <div class="example-links">
+                            <a href="examples/basic/" target="_blank" class="button demo-btn">View Live Demo</a>
+                            <a href="https://github.com/patrick-morrison/belowjs/tree/main/docs/examples/basic"
+                                target="_blank" class="button source-btn">Source Code</a>
+                            <a href="https://raw.githubusercontent.com/patrick-morrison/belowjs/main/docs/examples/basic/index.html"
+                                target="_blank" class="button source-btn">View HTML</a>
+                        </div>
+                        <p class="example-command"><code>npm run dev</code> or <code>npm run dev:basic</code></p>
+                    </article>
+
+                    <article class="example-item">
+                        <h3>Drag &amp; Drop Loader</h3>
+                        <p>Drop GLB files into the viewer, test your own models, capture screenshots, and find initial
+                            camera positions before making a dedicated page.</p>
+                        <p><strong>Quest Link tip:</strong> use the <a
+                                href="https://patrick-morrison.github.io/belowjs/examples/dragdrop/" target="_blank"
+                                rel="noopener">drag-and-drop viewer</a> when you want to stream larger desktop models
+                            over Link.</p>
+                        <div class="example-links">
+                            <a href="examples/dragdrop/" target="_blank" class="button demo-btn">View Live Demo</a>
+                            <a href="https://github.com/patrick-morrison/belowjs/tree/main/docs/examples/dragdrop"
+                                target="_blank" class="button source-btn">Source Code</a>
+                            <a href="https://raw.githubusercontent.com/patrick-morrison/belowjs/main/docs/examples/dragdrop/index.html"
+                                target="_blank" class="button source-btn">View HTML</a>
+                        </div>
+                        <p class="example-command"><code>npm run dev:dragdrop</code></p>
+                    </article>
+
+                    <article class="example-item">
+                        <h3>Embed Viewer</h3>
+                        <p>Lightweight iframe viewer with URL parameter configuration. Use this to share models among
+                            surrounding text with your own files, under your control, with full VR support.</p>
+                        <div class="example-links">
+                            <a href="examples/embed/" target="_blank" class="button demo-btn">View Live Demo</a>
+                            <a href="https://github.com/patrick-morrison/belowjs/tree/main/docs/examples/embed"
+                                target="_blank" class="button source-btn">Source Code</a>
+                            <a href="https://raw.githubusercontent.com/patrick-morrison/belowjs/main/docs/examples/embed/index.html"
+                                target="_blank" class="button source-btn">View HTML</a>
+                        </div>
+                        <p class="example-command"><code>npm run dev:embed</code></p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="example-group" id="app-examples">
+                <h2>App examples</h2>
+                <p>These show more complete tools built on BelowJS. They are useful references when you want custom UI,
+                    saved state, paired viewers, animation, or analysis workflows.</p>
+
+                <div class="example-list">
+                    <article class="example-item">
+                        <h3>Animation Editor</h3>
+                        <p>Keyframe animation tool for producing shipwreck visualisations in seconds. Designed to mirror
+                            our Blender workflow, with timeline controls, orbit and flight modes, and video export.</p>
+                        <div class="example-note">
+                            <p><strong>Note:</strong> this is an advanced example demonstrating how to build
+                                sophisticated tools on top of the core BelowJS viewer.</p>
+                        </div>
+                        <div class="example-links">
+                            <a href="examples/animation/" target="_blank" class="button demo-btn">View Live Demo</a>
+                            <a href="guides/animation.html" class="button demo-btn guide-btn">Read Guide</a>
+                            <a href="https://github.com/patrick-morrison/belowjs/tree/main/docs/examples/animation"
+                                target="_blank" class="button source-btn">Source Code</a>
+                            <a href="https://raw.githubusercontent.com/patrick-morrison/belowjs/main/docs/examples/animation/index.html"
+                                target="_blank" class="button source-btn">View HTML</a>
+                        </div>
+                        <p class="example-command"><code>npm run dev:animation</code></p>
+                    </article>
+
+                    <article class="example-item">
+                        <h3>Model Comparison</h3>
+                        <p>Two-model GLB comparison tool with linked orbit views, paired control point alignment,
+                            single-view time switching, and ICP-style refinement.</p>
+                        <div class="example-note">
+                            <p><strong>Use case:</strong> monitor changes to a site over time by comparing models from
+                                different survey dates.</p>
+                        </div>
+                        <div class="example-links">
+                            <a href="examples/model-comparison/" target="_blank" class="button demo-btn">View Live
+                                Demo</a>
+                            <a href="https://github.com/patrick-morrison/belowjs/tree/main/docs/examples/model-comparison"
+                                target="_blank" class="button source-btn">Source Code</a>
+                            <a href="https://raw.githubusercontent.com/patrick-morrison/belowjs/main/docs/examples/model-comparison/index.html"
+                                target="_blank" class="button source-btn">View HTML</a>
+                        </div>
+                        <p class="example-command"><code>npm run dev:model-comparison</code></p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="example-group" id="experimental-examples">
+                <h2>Experimental examples</h2>
+                <p>These examples are useful references for emerging BelowJS workflows, but their APIs and behaviour may
+                    change before they stabilise.</p>
+
+                <div class="example-list">
+                    <article class="example-item">
+                        <h3>AR Viewer</h3>
+                        <p>Passthrough AR viewing with hand tracking gestures for rotating, scaling, and moving 3D
+                            models in your physical space. Uses the same studio lighting system as the desktop viewer.</p>
+                        <p><strong>Roadmap:</strong> AR and 3D Tiles are planned to stabilise in BelowJS v2.</p>
+                        <div class="example-links">
+                            <a href="examples/ar/" target="_blank" class="button demo-btn">View Live Demo</a>
+                            <a href="https://github.com/patrick-morrison/belowjs/tree/main/docs/examples/ar"
+                                target="_blank" class="button source-btn">Source Code</a>
+                            <a href="https://raw.githubusercontent.com/patrick-morrison/belowjs/main/docs/examples/ar/index.html"
+                                target="_blank" class="button source-btn">View HTML</a>
+                        </div>
+                    </article>
+
+                    <article class="example-item">
+                        <h3>3D Tiles Streaming</h3>
+                        <p>Streaming example for large 3D Tiles datasets. Pass any tileset URL with <code>?url=</code>,
+                            or start with the default Denton Holme and Macedon 2023 dataset.</p>
+                        <p><strong>Guide:</strong> see <a href="guides/agisoft-tiled-models.html">Tiled Models</a> for
+                            Metashape conversion and setup.</p>
+                        <div class="example-links">
+                            <a href="examples/tileset/" target="_blank" class="button demo-btn">View Live Demo</a>
+                            <a href="https://github.com/patrick-morrison/belowjs/tree/main/docs/examples/tileset"
+                                target="_blank" class="button source-btn">Source Code</a>
+                            <a href="https://raw.githubusercontent.com/patrick-morrison/belowjs/main/docs/examples/tileset/index.html"
+                                target="_blank" class="button source-btn">View HTML</a>
+                        </div>
+                        <p class="example-command"><code>npm run dev:tileset</code></p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="example-group" id="deployment-examples">
+                <h2>Deployment snippets</h2>
+                <p>Once you have picked a starter, use these minimal snippets to run it locally, embed it, or ship it as
+                    a static site.</p>
+
+                <h3>Running locally</h3>
+
+                <pre><code>git clone https://github.com/patrick-morrison/belowjs
+cd belowjs
+npm install && npm run build
+npm run dev</code></pre>
+
+                <h3>Simplest possible BelowJS</h3>
+
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;script type="importmap"&gt;
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.179.1/+esm",
+            "belowjs": "https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.js"
+        }
+    }
+    &lt;/script&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.css"&gt;
+    &lt;style&gt;
+        body, html { margin: 0; padding: 0; overflow: hidden; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;script type="module"&gt;
+        import { ModelViewer } from 'belowjs';
+
+        new ModelViewer('body', {
+            models: { 'ship': { url: 'model.glb', measurable: true } }
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <h3>URL parameter embedding</h3>
+                <p>The embed example supports URL parameters for dynamic configuration:</p>
+
+                <pre><code>&lt;iframe
+  src="viewer.html?model=wreck.glb&name=Historic%20Wreck&cx=10&cy=5&cz=15"
+  width="800" height="600"&gt;
+&lt;/iframe&gt;</code></pre>
+
+                <h3>Static deployment</h3>
+                <p>Deploy on GitHub Pages, <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify
+                    Drop</a>, or any static hosting:</p>
+
+                <pre><code>shipwrecks-vr/
+├── index.html          # Main HTML with BelowJS
+├── belowjs.js          # Download from releases
+├── belowjs.css         # Download from releases
+└── models/
+    ├── kxi.glb
+    └── kozvii.glb</code></pre>
+
+                <p>Push to GitHub, enable Pages in Settings → live in minutes. Or drag-and-drop this folder onto <a
+                    href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a> for instant
+                hosting.</p>
+            </section>
+
+            <h2>Prepare Your Models for BelowJS</h2>
+            <p>These examples work best with quality data and savvy processing. The <a href="guides.html">guides</a>
+                show the complete workflow we have developed that ensures models are ready to take full advantage of the
+                research and VR capabilities within BelowJS. The hard work is your photogrammetry, sharing it in VR is
+                now easy.</p>
+
+            <div
+                style="background: #f8f9fa; border-left: 4px solid #0d3b66; padding: 1.5rem; margin: 1.5rem 0; border-radius: 4px;">
+                <p style="margin: 0 0 1rem 0; color: #495057; line-height: 1.5;">
+                    <strong>Complete workflow guides:</strong> Photogrammetry processing, model scaling and orientation,
+                    performance optimization for VR, headset setup, and integrating existing Sketchfab models.
+                </p>
+                <a href="guides.html"
+                    style="display: inline-block; background: #0d3b66; color: white; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 600; transition: background 0.2s;">
+                    View Guides →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>GPL-3.0 Licensed. Open Source.</p>
+            <p>Created by <a href="https://padmorrison.com">Patrick Morrison</a></p>
+        </div>
+    </footer>
+
+    <!-- Navigation JavaScript -->
+    <script src="assets/navigation.js"></script>
+</body>
+
+</html>

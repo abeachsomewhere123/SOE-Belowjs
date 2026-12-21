@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog - BelowJS</title>
+    <meta name="description" content="Release notes and changelog for BelowJS underwater VR viewer">
+    <meta name="theme-color" content="#0d3b66">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="application-name" content="BelowJS">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BelowJS">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#0d3b66">
+
+    <!-- Analytics -->
+    <script defer data-website-id="f1e6105e-4969-4ffb-a3e1-8d18eca197d7"
+        src="https://umami.padmorrison.com/script.js"></script>
+
+    <!-- Site styles -->
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/docs.css">
+    <style>
+        .version-section {
+            margin: 3rem 0;
+            padding: 2rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .version-section:last-child {
+            border-bottom: none;
+        }
+
+        .version-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .version-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0d3b66;
+        }
+
+        .version-date {
+            color: #64748b;
+            font-size: 0.9rem;
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+        }
+
+        .version-tag {
+            background: #059669;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .version-tag.rc {
+            background: #ea580c;
+        }
+
+        .changes-list {
+            margin: 1.5rem 0;
+        }
+
+        .changes-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .changes-list li {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .changes-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0d3b66;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .change-type {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.025em;
+            margin-right: 0.5rem;
+        }
+
+        .change-type.new {
+            color: #059669;
+        }
+
+        .change-type.improved {
+            color: #0369a1;
+        }
+
+        .change-type.fixed {
+            color: #dc2626;
+        }
+
+        .npm-install {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .npm-install code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-title">BelowJS</a>
+            <div class="nav-links">
+                <a href="installation.html">Installation</a>
+                <a href="examples.html">Examples</a>
+                <a href="guides.html">Guides</a>
+                <a href="implementations.html">Implementations</a>
+                <a href="changelog.html">Changelog</a>
+                <div class="social-links">
+                    <a href="https://github.com/patrick-morrison/belowjs" target="_blank" title="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.npmjs.com/package/belowjs" target="_blank" title="NPM">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0H1.763zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113L5.13 5.323z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-toggle" onclick="toggleMobileNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="nav-mobile" id="nav-mobile">
+        <a href="installation.html">Installation</a>
+        <a href="examples.html">Examples</a>
+        <a href="guides.html">Guides</a>
+        <a href="implementations.html">Implementations</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/patrick-morrison/belowjs" target="_blank" class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            GitHub
+        </a>
+        <a href="https://www.npmjs.com/package/belowjs" target="_blank" class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                    d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0H1.763zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113L5.13 5.323z" />
+            </svg>
+            NPM
+        </a>
+    </div>
+
+    <!-- Main content -->
+    <div class="docs-container">
+        <div class="docs-content">
+            <h1>Changelog</h1>
+            <p>BelowJS is actively developed by <a href="https://padmorrison.com" target="_blank" rel="noopener noreferrer">Patrick Morrison</a>, built on Three.js and targeting the Quest 3 headset. We are working with groups like <a href="https://wrecksploration.au" target="_blank" rel="noopener noreferrer">WreckSploration</a> to make BelowJS the best way to share shipwreck models on the web and in VR. If a change or feature would make it perfect for you, <a href="https://github.com/patrick-morrison/belowjs/issues" target="_blank" rel="noopener noreferrer">let us know</a>.</p>
+
+            <div class="npm-install">
+                <strong>Latest Release:</strong><br>
+                <code>npm install belowjs@1.9.1</code>
+                <div style="margin-top: 0.75rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.85rem;">
+                    or download directly:
+                    <a href="#" onclick="saveFile('https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.js','belowjs.js');return false" style="margin-left: 0.5rem; color: #0d3b66; text-decoration: underline; cursor: pointer;">belowjs.js</a>
+                    <a href="#" onclick="saveFile('https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.css','belowjs.css');return false" style="margin-left: 0.5rem; color: #0d3b66; text-decoration: underline; cursor: pointer;">belowjs.css</a>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.9.1</div>
+                    <div class="version-date">August 27, 2026</div>
+                    <div class="version-tag">Latest Release</div>
+                </div>
+
+                <div class="changes-list">
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> AR hand slots rebuild a retained mesh when Quest reconnects a slot with the opposite handedness, preventing an intermittently twisted or inside-out-looking hand while preserving translucent depth shading</li>
+                        <li><span class="change-type fixed">Fixed</span> Desktop focus and resize recovery no longer render into or resize an active WebXR projection target, preventing Quest from invalidating a resumed session framebuffer</li>
+                        <li><span class="change-type fixed">Fixed</span> AR leaves headset doff/don suspension to the WebXR runtime and offers an explicit <code>ENTER AR</code> restart only after a genuine session end</li>
+                        <li><span class="change-type fixed">Fixed</span> AR detects the Quest failed-resume signature and exits a stalled session to a one-tap <code>RECOVER AR</code> state</li>
+                        <li><span class="change-type fixed">Fixed</span> AR retires sessions that remain hidden or stop producing XR frames and keeps a native <code>offerSession()</code> re-entry path available after session end</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.9.0</div>
+                    <div class="version-date">August 27, 2026</div>
+                    <div class="version-tag">Minor</div>
+                </div>
+
+                <div class="changes-list">
+                    <h4>Added</h4>
+                    <ul>
+                        <li><span class="change-type new">New</span> <code>camera.setMaxDistance(n)</code> for adjusting the desktop orbit zoom-out limit from the console</li>
+                        <li><span class="change-type new">New</span> <code>loadAncestors</code> and <code>ktxWorkerLimit</code> tileset options for refinement continuity and texture-transcoding control</li>
+                        <li><span class="change-type new">New</span> Single-tab Quest route capture and replay tooling for benchmarking real headset paths without storing model data in the repository</li>
+                        <li><span class="change-type new">New</span> Measurement scale calibration: right-click or long-press a completed measurement, enter the known distance or scale multiplier, and BelowJS rescales the model around its original origin while preserving the current view. Small screens use a compact, keyboard-safe modal</li>
+                        <li><span class="change-type new">New</span> Deliberate VR endpoint deletion with close-proximity trigger holds, radial progress, cancellation tolerance, and haptic confirmation</li>
+                        <li><span class="change-type new">New</span> <code>measurement-changed</code> and <code>model-scale-calibrated</code> viewer events for integrations that need immediate point-deletion and model-scale updates</li>
+                    </ul>
+
+                    <h4>Changed</h4>
+                    <ul>
+                        <li><span class="change-type improved">Improved</span> Default desktop orbit max distance increased from 100 to 150</li>
+                        <li><span class="change-type improved">Improved</span> Upgraded <code>3d-tiles-renderer</code> to 0.5.0 and aligned tileset traversal with its current ancestor-fallback and unlimited-depth defaults</li>
+                        <li><span class="change-type improved">Improved</span> Tile scheduling now follows the active WebXR animation frame</li>
+                        <li><span class="change-type improved">Improved</span> Standalone VR uses two KTX2 workers to reduce streaming bursts, while PCVR keeps four for faster loading on more capable hardware</li>
+                        <li><span class="change-type improved">Improved</span> Tileset performance telemetry includes queued and cached tile counts plus the active processing limit</li>
+                        <li><span class="change-type improved">Improved</span> Measurement scale calibration is enabled by default and can be disabled with <code>enableMeasurementScaleCalibration: false</code>; the model comparison example opts out</li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Removed the old implicit tileset depth cap that could leave deeply nested model sections missing</li>
+                        <li><span class="change-type fixed">Fixed</span> VR measurement deletion progress now runs on the active WebXR animation loop, so the ring fills smoothly and deletion completes reliably in-headset</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.8.0</div>
+                    <div class="version-date">July 17, 2026</div>
+                    <div class="version-tag">Minor</div>
+                </div>
+
+                <div class="changes-list">
+                    <h4>Added</h4>
+                    <ul>
+                        <li><span class="change-type new">New</span> Configurable asset paths for better offline and local-network support</li>
+                        <li><span class="change-type new">New</span> Model comparison controls for already-aligned models and C2C/ICP sample counts</li>
+                        <li><span class="change-type new">New</span> PerfMonitor diagnostics (<code>viewerConfig.perfStats</code>, <code>?stats=1</code>) with frame times, draw calls and tileset streaming stats</li>
+                        <li><span class="change-type new">New</span> Tileset performance options: idle gating, VR error-target floor, VR-only triangle budget, automatic VR quality profile, tile shadow caster caps, and tile lighting controls</li>
+                        <li><span class="change-type new">New</span> VR render controls: <code>viewerConfig.vr.performanceProfile</code>, <code>viewerConfig.vr.shadowProfile</code>, <code>viewerConfig.vr.foveation</code>, and <code>viewerConfig.vr.framebufferScaleFactor</code></li>
+                        <li><span class="change-type new">New</span> Autonomous Quest perf harness (adb + DevTools) with a scripted VR test tour in the tileset example</li>
+                        <li><span class="change-type new">New</span> Console helpers for orthographic view, clipping distance, scene brightness, and stereo control</li>
+                    </ul>
+
+                    <h4>Changed</h4>
+                    <ul>
+                        <li><span class="change-type improved">Improved</span> Model loads keep the camera far clipping plane at least 2x the model size</li>
+                        <li><span class="change-type improved">Improved</span> VR tileset performance: single-camera traversal, allocation-free per-frame sync, idle-gated updates, close-range refinement floor, debounced bounds</li>
+                        <li><span class="change-type improved">Improved</span> Tileset example no longer enables logarithmic depth by default (costly on standalone headsets); <code>?logdepth=1</code> restores it</li>
+                        <li><span class="change-type improved">Improved</span> Tileset example scales automatically: standalone Quest uses the measured conservative profile, while desktop PCVR opens the framebuffer, shadow, and tileset quality gates</li>
+                        <li><span class="change-type improved">Improved</span> Desktop tile streaming budgets queue work per frame and pre-uploads textures, removing intermittent hitches as tiles land</li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Model comparison now frames dropped models after loading</li>
+                        <li><span class="change-type fixed">Fixed</span> viewerConfig.vr settings no longer clobbered by enableVR in ModelViewer</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.7.6</div>
+                    <div class="version-tag">Patch</div>
+                    <div class="version-date">April 28, 2026</div>
+                </div>
+
+                <p>Hotfix release for GLB loading in the basic viewer.</p>
+
+                <div class="changes-list">
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> GLB loading no longer bakes detected photogrammetry mesh transforms into geometry, fixing distorted or cube-like models in the basic viewer</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.7.5</div>
+                    <div class="version-tag">Patch</div>
+                    <div class="version-date">April 28, 2026</div>
+                </div>
+
+                <p>Patch release polishing Sketchfab GLB loading and model comparison stability.</p>
+                <p><strong>Deprecated:</strong> this release introduced a regression in some GLB model loading paths. Use 1.7.6 or later.</p>
+
+                <div class="changes-list">
+                    <h4>Changed</h4>
+                    <ul>
+                        <li><span class="change-type improved">Improved</span> Improved GLB loading for Sketchfab photogrammetry exports, with more consistent material handling and cleaner shading</li>
+                        <li><span class="change-type improved">Improved</span> In the guides, clarified how to load directly from <a href="guides/sketchfab-models.html">Sketchfab GLB exports</a></li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Reduced texture banding and glossy-material bleed-through on photogrammetry and comparison heatmap views</li>
+                        <li><span class="change-type fixed">Fixed</span> Model comparison camera locking now waits for a valid alignment solve</li>
+                        <li><span class="change-type fixed">Fixed</span> Pressing <code>0</code> in model comparison reframes the loaded model view</li>
+                        <li><span class="change-type fixed">Fixed</span> Improved model comparison stability when switching views, dragging markers, and running C2C or height comparisons</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.7.4</div>
+                    <div class="version-tag">Patch</div>
+                    <div class="version-date">April 28, 2026</div>
+                </div>
+
+                <p>Patch release debuting the model comparison viewer.</p>
+
+                <div class="changes-list">
+                    <h4>Added</h4>
+                    <ul>
+                        <li><span class="change-type new">New</span> Added the model comparison viewer for aligning two survey models with matched markers, viewing overlay/difference modes, and generating C2C and height comparison maps</li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Survey lighting casts cleaner shadows on close-range photogrammetry surfaces</li>
+                        <li><span class="change-type fixed">Fixed</span> Long-pressing the viewer on mobile no longer triggers stray text selection, while form controls and editable fields inside the viewer still allow normal text interaction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.7.3</div>
+                    <div class="version-tag">Patch</div>
+                    <div class="version-date">March 6, 2026</div>
+                </div>
+
+                <p>Patch release improving comfort mode teleportation and animation example dive-mode consistency.</p>
+
+                <div class="changes-list">
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Comfort-mode teleport now uses Y-only aiming, suspends snap turn while active, supports either controller, and keeps floor-height adjustment on the other controller</li>
+                        <li><span class="change-type fixed">Fixed</span> Comfort-mode teleport visuals now keep the arc stable and the landing marker clean, with a flat floor ring plus a subtle camera-facing half-arch</li>
+                        <li><span class="change-type fixed">Fixed</span> Animation example dive toggle now uses the stateful dive-mode API, making fog activation reliable when switching into dive mode</li>
+                        <li><span class="change-type fixed">Fixed</span> Pressing <code>Z</code> now keeps the animation example's custom dive-mode toggle UI in sync with the active dive mode state</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.7.2</div>
+                    <div class="version-tag">Patch</div>
+                    <div class="version-date">February 15, 2026</div>
+                </div>
+
+                <p>Patch release restoring Quest pause-menu workflow for model and dive-mode UI controls.</p>
+
+                <div class="changes-list">
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Model selector dropdown and dive mode toggle remain interactive after opening the Quest system menu, so model/mode changes can be made before returning to immersive view</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.7.1</div>
+                    <div class="version-tag">Patch</div>
+                    <div class="version-date">February 15, 2026</div>
+                </div>
+
+                <p>Patch release focused on keyboard shortcut behavior while editing text fields.</p>
+
+                <div class="changes-list">
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Keyboard screenshot shortcut (<code>H</code>) no longer triggers while typing in form fields (<code>input</code>, <code>select</code>, <code>textarea</code>, or <code>contenteditable</code> elements)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.7.0</div>
+                    <div class="version-tag">Minor</div>
+                    <div class="version-date">February 15, 2026</div>
+                </div>
+
+                <p>Cesium 3D Tiles loading support in BelowJS via the NASA-AMMOS 3DTilesRendererJS library, including Agisoft Metashape tiled-model workflows.</p>
+
+                <div class="changes-list">
+                    <h4>Added</h4>
+                    <ul>
+                        <li><span class="change-type new">New</span> BelowJS support for Cesium 3D Tiles loading via the NASA-AMMOS 3DTilesRendererJS library, including tiled models exported from Agisoft Metashape</li>
+                        <li><span class="change-type new">New</span> <code>tileset</code> example configured with the Denton Holme and Macedon 2023 dataset</li>
+                        <li><span class="change-type new">New</span> <code>examples/tileset/convert-3tz.sh</code> conversion script for Agisoft Metashape <code>.3tz</code> exports, producing a web-hostable tileset folder with root <code>tileset.json</code></li>
+                    </ul>
+
+                    <h4>Changed</h4>
+                    <ul>
+                        <li><span class="change-type improved">Improved</span> Examples docs describe six production-ready viewers</li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> ARCore lint warnings from unused catch variables</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.6.0</div>
+                    <div class="version-tag">Minor</div>
+                    <div class="version-date">February 15, 2026</div>
+                </div>
+
+                <p>Comfort APIs, per-model measurability controls, and viewer resiliency improvements.</p>
+
+                <div class="changes-list">
+                    <h4>Added</h4>
+                    <ul>
+                        <li><span class="change-type new">New</span> Programmatic comfort-mode APIs (work in and out of active VR sessions):
+                            <code>setComfortMode(enabled)</code>, <code>toggleComfortMode()</code>, <code>getComfortMode()</code>,
+                            <code>setVRComfortMode(enabled)</code>, <code>toggleVRComfortMode()</code>, <code>isVRComfortModeEnabled()</code></li>
+                        <li><span class="change-type new">New</span> Per-model measurement availability via optional <code>models[modelKey].measurable</code> (defaults to <code>true</code> for backward compatibility)</li>
+                        <li><span class="change-type new">New</span> Non-measurable model UX for measurement panel: stays visible but disabled/unusable, blocks desktop/VR measurement input, and shows native tooltip text (<code>This model is marked as not measurable</code>)</li>
+                    </ul>
+
+                    <h4>Changed</h4>
+                    <ul>
+                        <li><span class="change-type improved">Improved</span> Comfort toggle styling tightened; active state keeps a clear green ring</li>
+                        <li><span class="change-type improved">Improved</span> Comfort teleport visuals tuned: thinner arc, lower marker/floor intensity, and range adjusted to 1.5m-20m</li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Prevent unintended switches to dive mode during immersive AR sessions (keyboard/controller toggles are ignored in AR, and AR session start enforces survey mode)</li>
+                        <li><span class="change-type fixed">Fixed</span> Graceful viewer recovery after tab focus/context interruptions: auto-retry model loading on refocus and recover from <code>webglcontextlost</code>/<code>webglcontextrestored</code> blank-screen states</li>
+                        <li><span class="change-type fixed">Fixed</span> Programmatic comfort-mode changes now sync immediately to the comfort glyph during active VR sessions</li>
+                        <li><span class="change-type fixed">Fixed</span> Double-click focus now behaves correctly with desktop measurement enabled: measurement mode owns double-click interaction and focus animation can be interrupted by user input</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.5.0</div>
+                    <div class="version-tag">Minor</div>
+                    <div class="version-date">February 6, 2026</div>
+                </div>
+
+                <p>Fly mode controls, experimental stereoscopic viewing, and improved material rendering.</p>
+
+                <div class="changes-list">
+                    <h4>Added</h4>
+                    <ul>
+                        <li><span class="change-type new">New</span> Fly mode controls with F key or Shift+~ to activate - port from animation example into core library</li>
+                        <li><span class="change-type new">New</span> <strong>Stereoscopic viewing mode (Experimental)</strong>: side-by-side stereo rendering with configurable eye separation</li>
+                        <li><span class="change-type new">New</span> Stereo example with adjustable eye separation controls</li>
+                        <li><span class="change-type new">New</span> <code>stereo()</code> console command for enabling/disabling stereo mode and adjusting eye separation</li>
+                        <li><span class="change-type new">New</span> Z key to toggle between dive mode and studio mode</li>
+                        <li><span class="change-type new">New</span> H key to take screenshot</li>
+                        <li><span class="change-type new">New</span> Experimental 3D Tiles streaming loader for massive datasets</li>
+                        <li><span class="change-type new">New</span> <code>tileset</code> example (<code>npm run dev:tileset</code>) with NASA-AMMOS sample dataset default and URL override support</li>
+                    </ul>
+
+                    <h4>Changed</h4>
+                    <ul>
+                        <li><span class="change-type improved">Improved</span> Material conversion upgraded from MeshLambertMaterial to MeshStandardMaterial with shipwreck-appropriate PBR defaults (roughness 0.8, metalness 0.3)</li>
+                        <li><span class="change-type improved">Improved</span> Studio lighting increased by 10% to compensate for improved material reflections</li>
+                        <li><span class="change-type improved">Improved</span> Measurement display: distances ≤ 20 cm now shown in cm with 2 decimal places, smaller sphere markers for precision</li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Raycasting accuracy in stereo viewing mode</li>
+                        <li><span class="change-type fixed">Fixed</span> VR button visibility management with fly mode controls</li>
+                        <li><span class="change-type fixed">Fixed</span> Support for deprecated KHR_materials_pbrSpecularGlossiness GLTF extension by converting to standard PBR materials</li>
+                        <li><span class="change-type fixed">Fixed</span> Support for logarithmicDepthBuffer renderer option (suppresses ConfigValidator warning)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.4.1</div>
+                    <div class="version-tag">Patch</div>
+                    <div class="version-date">December 26, 2025</div>
+                </div>
+
+                <p>Particle density control and animation example improvements.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type new">New</span> <code>setDensity(multiplier)</code> method on DiveParticles to dynamically adjust particle density (0-2x range)</li>
+                        <li><span class="change-type improved">Improved</span> Animation example: demo model link, mobile UI polish</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.4.0</div>
+                    <div class="version-tag">Minor</div>
+                    <div class="version-date">December 24, 2025</div>
+                </div>
+
+                <p>Animation example and experimental AR support.</p>
+
+                <div class="changes-list">
+                    <h4>Animation Example</h4>
+                    <p>New <a href="examples/animation/">animation example</a> for producing shipwreck visualisations in
+                        seconds (<a href="guides/animation.html">see guide</a>). Designed to mirror our
+                        Blender workflow, this demonstrates advanced features built on top of the core viewer:</p>
+                    <ul>
+                        <li><span class="change-type new">New</span> Timeline-based keyframe animation with easing</li>
+                        <li><span class="change-type new">New</span> Orbit and flight mode navigation</li>
+                        <li><span class="change-type new">New</span> Controls for the custom dive lighting system</li>
+                        <li><span class="change-type new">New</span> Local save and load of keyframes and settings</li>
+                        <li><span class="change-type new">New</span> Video export as MP4s</li>
+                    </ul>
+
+                    <h4>AR Support (Experimental)</h4>
+                    <p>Passthrough AR viewing with natural-feeling hand tracking and the same studio lighting system:
+                    </p>
+                    <ul>
+                        <li><span class="change-type new">New</span> Hand tracking gestures: single-hand movement,
+                            two-hand rotate and scale with logarithmic scaling and inertia</li>
+                        <li><span class="change-type new">New</span> Quest 2/3 optimisation with automatic device
+                            detection</li>
+                        <li><span class="change-type new">New</span> <code>setInteractionEnabled()</code> method for
+                            shared spaces development</li>
+                    </ul>
+                    <p><em>Note: AR support is experimental and being co-developed with a networked viewer.</em></p>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> VR audio assets now copied losslessly in docs
+                            examples</li>
+                    </ul>
+
+
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.3.0</div>
+                    <div class="version-tag">Minor</div>
+                    <div class="version-date">November 9, 2025</div>
+                </div>
+
+                <p>Desktop Quest Link streaming support.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type new">New</span> Desktop Quest Link streaming support—load large
+                            scenes with the drag-and-drop viewer (<a
+                                href="https://patrick-morrison.github.io/belowjs/examples/dragdrop/"
+                                target="_blank">examples/dragdrop</a>).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.2.0</div>
+                    <div class="version-tag">Minor</div>
+                    <div class="version-date">September 10, 2025</div>
+                </div>
+
+                <p>Safari/iOS memory fixes and platform-specific loader tuning for the iOS 26 GPU crash.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type improved">Improved</span> Draco and KTX2 worker pools are limited
+                            to a single thread on iOS to keep WebKit memory stable on iOS 26 devices.</li>
+                        <li><span class="change-type improved">Improved</span> Shared KTX2 detection now scopes per
+                            platform so desktop browsers keep their parallelism.</li>
+                        <li><span class="change-type fixed">Fixed</span> Cached GLTF scenes, textures, and parser
+                            registries are released immediately after model swaps, preventing Safari desktop/iOS 26
+                            crashes.</li>
+                        <li><span class="change-type fixed">Fixed</span> Abort listeners and converted materials are
+                            disposed right after loads so cancelled requests can’t leak GPU resources and trip the iOS
+                            26 GPU watchdog.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.1.0</div>
+                    <div class="version-tag">Minor</div>
+                    <div class="version-date">September 3, 2025</div>
+                </div>
+
+                <p>New screenshot capture capability and example updates.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type new">New</span> Screenshot capture button in the viewer UI</li>
+                        <li><span class="change-type new">New</span> <code>enableScreenshot</code> config option on
+                            <code>ModelViewer</code>
+                        </li>
+                        <li><span class="change-type new">New</span> <code>takeScreenshot()</code> method to
+                            programmatically save a PNG</li>
+                        <li><span class="change-type improved">Improved</span> Renderer now uses
+                            <code>preserveDrawingBuffer</code> to support screenshots
+                        </li>
+                        <li><span class="change-type improved">Improved</span> Examples updated to include
+                            <code>enableScreenshot: true</code> and CDN references bumped to 1.1.0
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.0.0</div>
+                    <div class="version-tag">Stable Release</div>
+                    <div class="version-date">August 27, 2025</div>
+                </div>
+
+                <p><strong>🌊 First stable release of BelowJS!</strong> Production-ready underwater VR viewer with
+                    comprehensive documentation and full feature set.</p>
+
+                <div class="version-highlight">
+                    <p><strong>Now Live in Production:</strong> BelowJS 1.0.0 is powering <a
+                            href="implementations.html">WreckSploration VR</a> - the first production implementation
+                        featuring shipwreck exploration in virtual reality.</p>
+                </div>
+
+                <div class="changes-list">
+                    <h4>Release Highlights</h4>
+                    <ul>
+                        <li><strong>Stable API:</strong> Production-ready with comprehensive documentation</li>
+                        <li><strong>WebXR Support:</strong> Full VR functionality optimized for Meta Quest 3</li>
+                        <li><strong>Measurement Tools:</strong> Desktop and VR measurement systems</li>
+                        <li><strong>Dive Mode:</strong> Underwater lighting and particle effects</li>
+                        <li><strong>Multiple Examples:</strong> Basic, drag-drop, and embeddable viewers</li>
+                    </ul>
+
+                    <h4>Technical Details</h4>
+                    <ul>
+                        <li>Built on Three.js with modern ES modules</li>
+                        <li>Modular architecture with clean separation of concerns</li>
+                        <li>Comprehensive documentation and examples</li>
+                        <li>Production-ready with thorough testing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.0.0-rc.4</div>
+                    <div class="version-tag rc">Release Candidate</div>
+                    <div class="version-date">August 19, 2025</div>
+                </div>
+
+                <p>Documentation improvements, implementation showcases, and production readiness updates.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Info panel not showing properly by adding
+                            below-panel class</li>
+                        <li><span class="change-type improved">Improved</span> Documentation structure and navigation
+                        </li>
+                        <li><span class="change-type new">Added</span> Comprehensive guides for development workflows
+                        </li>
+                        <li><span class="change-type new">Added</span> WreckSploration VR implementation showcase</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.0.0-rc.3</div>
+                    <div class="version-tag rc">Release Candidate</div>
+                    <div class="version-date">August 14, 2025</div>
+                </div>
+
+                <p>Loading improvements and documentation enhancements.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> Loading spinner percentage clamped to maximum
+                            100%</li>
+                        <li><span class="change-type fixed">Fixed</span> Loading spinner display issues in light mode
+                        </li>
+                        <li><span class="change-type improved">Improved</span> Example documentation clarity and
+                            structure</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.0.0-rc.2</div>
+                    <div class="version-tag rc">Release Candidate</div>
+                    <div class="version-date">August 12, 2025</div>
+                </div>
+
+                <p>Key improvements to VR model switching and loading experience.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type fixed">Fixed</span> VR locomotion reset bug when switching models
+                        </li>
+                        <li><span class="change-type new">New</span> VR loading indicator for model changes</li>
+                        <li><span class="change-type improved">Improved</span> Audio system robustness</li>
+                        <li><span class="change-type new">New</span> Complete static documentation site</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">1.0.0-rc.1</div>
+                    <div class="version-tag rc">Release Candidate</div>
+                    <div class="version-date">August 2025</div>
+                </div>
+
+                <p>First release candidate for BelowJS 1.0! This version is production-ready and available on NPM.</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li><span class="change-type new">New</span> Complete underwater VR viewer with dive mode and
+                            lighting effects</li>
+                        <li><span class="change-type new">New</span> WebXR support for immersive VR experiences on
+                            compatible headsets</li>
+                        <li><span class="change-type new">New</span> Measurement tools for archaeological documentation
+                        </li>
+                        <li><span class="change-type new">New</span> Multi-model support with dropdown switching</li>
+                        <li><span class="change-type new">New</span> Customisable lighting and dive environment</li>
+                        <li><span class="change-type new">New</span> Touch and keyboard controls for accessibility</li>
+                        <li><span class="change-type new">New</span> Drag-and-drop model loading</li>
+                        <li><span class="change-type new">New</span> Embed viewer for iframe integration</li>
+                        <li><span class="change-type new">New</span> Complete documentation and examples</li>
+                        <li><span class="change-type improved">Improved</span> Bundle size optimised to 419KB</li>
+                        <li><span class="change-type improved">Improved</span> Performance for large photogrammetry
+                            models</li>
+                        <li><span class="change-type improved">Improved</span> Mobile device compatibility</li>
+                    </ul>
+                </div>
+
+                <p><strong>Breaking Changes:</strong> This is the first public release, so no breaking changes from
+                    previous versions.</p>
+
+                <p><strong>Known Issues:</strong> None currently reported. Please file issues on <a
+                        href="https://github.com/patrick-morrison/belowjs/issues" target="_blank">GitHub</a>.</p>
+            </div>
+
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-number">Pre-Release Development</div>
+                    <div class="version-date">2024-2025</div>
+                </div>
+
+                <p>Extensive development and testing phase for underwater photogrammetry visualization:</p>
+
+                <div class="changes-list">
+                    <ul>
+                        <li>Core Three.js integration and scene management</li>
+                        <li>WebXR implementation for VR headset support</li>
+                        <li>Maritime archaeology measurement tools development</li>
+                        <li>Dive mode with realistic underwater lighting</li>
+                        <li>Performance optimisation for large 3D models</li>
+                        <li>Testing with real underwater photogrammetry models</li>
+                        <li>Documentation and example creation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>GPL-3.0 Licensed. Open Source.</p>
+            <p>Created by <a href="https://padmorrison.com">Patrick Morrison</a></p>
+        </div>
+    </footer>
+
+    <!-- Navigation JavaScript -->
+    <script src="assets/navigation.js"></script>
+    <script>
+    function saveFile(url, name) {
+        fetch(url).then(r => r.blob()).then(b => {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = name;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+    }
+    </script>
+</body>
+
+</html>

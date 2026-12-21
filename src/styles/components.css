@@ -1,0 +1,428 @@
+/* BelowJS - UI Components
+ * Styling for interactive UI elements like dropdowns, buttons, etc.
+ */
+
+/* Model Selector Dropdown */
+ .model-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+  background: var(--below-panel-bg);
+  backdrop-filter: var(--below-panel-backdrop);
+  border: 1px solid var(--below-panel-border);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 220px;
+  box-shadow: var(--below-panel-shadow);
+  transition: all 0.3s ease;
+}
+
+ .model-selector:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+ .model-selector__dropdown {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  color: var(--below-text-color);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 20px;
+  font-size: 23px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+  min-width: 100%;
+  border-radius: 12px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+ .model-selector__dropdown:focus {
+  border-color: var(--below-accent-color);
+  box-shadow: 0 0 0 2px rgba(100, 181, 246, 0.2), inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+ .model-selector__dropdown:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+ .model-selector__dropdown:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+ .model-selector__dropdown option {
+  background: #1a1a1a;
+  color: var(--below-text-color);
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* Loading Indicator */
+ .loading-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.loading-spinner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-circle {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.spinner-path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top: 3px solid #ffffff;
+  border-radius: 50%;
+  animation: spinner-rotate 1.5s ease-in-out infinite;
+}
+
+.spinner-percentage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  letter-spacing: -0.5px;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.loading-model-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.3px;
+}
+
+.loading-status {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes spinner-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Light theme overrides for loading indicator */
+.loading-indicator.light-theme .loading-model-name {
+  color: #1a1a1a !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+.loading-indicator.light-theme .loading-status {
+  color: rgba(26, 26, 26, 0.8) !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+}
+
+.loading-indicator.light-theme .spinner-percentage {
+  color: #1a1a1a !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+.loading-indicator.light-theme .spinner-path {
+  border-color: rgba(26, 26, 26, 0.15) !important;
+  border-top-color: #1a1a1a !important;
+}
+
+/* Status Indicator */
+.status {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 10;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  /* Make model selector more compact on mobile */
+  .model-selector {
+    min-width: 150px;
+    padding: 14px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+
+  .model-selector__dropdown {
+    padding: 10px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .model-selector__dropdown option {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+/* Screenshot Button */
+.screenshot-button {
+  position: absolute;
+  bottom: 140px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--below-panel-bg);
+  border: 1px solid var(--below-panel-border);
+  color: var(--below-text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 120;
+  backdrop-filter: var(--below-panel-backdrop);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  user-select: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.screenshot-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.screenshot-button svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+
+.screenshot-button.light-theme {
+  background: rgba(0, 0, 0, 0.8) !important;
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  top: 76px !important;
+  bottom: auto !important;
+  right: 20px !important;
+}
+
+.screenshot-button.light-theme:hover {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.3) !important;
+  color: rgba(255, 255, 255, 1) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+.screenshot-button.light-theme svg {
+  stroke-width: 2.2;
+}
+
+.screenshot-button.no-measurement {
+  bottom: 70px !important;
+}
+
+/* Fullscreen Button */
+.fullscreen-button {
+  position: absolute;
+  bottom: 90px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--below-panel-bg);
+  border: 1px solid var(--below-panel-border);
+  color: var(--below-text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 120;
+  backdrop-filter: var(--below-panel-backdrop);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  user-select: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fullscreen-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Light theme style to exactly match measurement panel and position top-right */
+.fullscreen-button.light-theme {
+  background: rgba(0, 0, 0, 0.8) !important;
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  top: 20px !important;
+  bottom: auto !important;
+  right: 20px !important;
+}
+
+.fullscreen-button.light-theme:hover {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.3) !important;
+  color: rgba(255, 255, 255, 1) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Sketchfab-style bottom-right positioning when no measurement system */
+.fullscreen-button.no-measurement {
+  bottom: 20px !important;
+}
+
+/* Fly mode overlay */
+.fly-mode-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 1002;
+  display: none;
+  pointer-events: none;
+}
+
+.fly-mode-indicator.visible {
+  display: block;
+}
+
+.fly-mode-indicator .crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+
+.fly-mode-indicator .crosshair::before,
+.fly-mode-indicator .crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.fly-mode-indicator .crosshair::before {
+  width: 8px;
+  height: 2px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fly-mode-indicator .crosshair::after {
+  width: 2px;
+  height: 8px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fly-mode-indicator .hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.fly-mode-indicator .fly-exit {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.fly-mode-indicator .slow-chip {
+  display: none;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #bae6fd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fly-mode-indicator.slow-mode .slow-chip {
+  display: inline-block;
+}
+
+.fly-mode-indicator kbd {
+  background: #334155;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  margin: 0 2px;
+}
+
+@media (max-width: 768px) {
+  .fly-mode-indicator .hint {
+    bottom: 12px;
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+
+  .fly-mode-indicator .fly-exit {
+    font-size: 10px;
+  }
+}
