@@ -301,6 +301,31 @@ new ModelViewer('#container', {
 
 The surface sits `surfaceDepth` above the sand round the edge of the scan, so the model should be at real scale with the sand roughly level. It can also be turned on later with `belowViewer.setSurfaceDepth(47)`. The viewer fires `vr-surface-change` with `{ above }` as you cross it, and `belowViewer.isAboveSurface()` reports the current state. It only appears in VR: desktop, mobile and tabletop AR are unchanged, and a page's own fog and backdrop are left as they are.
 
+### Look-and-Pinch Movement (experimental)
+For headsets with no controllers, such as Apple Vision Pro. Off by default. With it on, controllers and tracked hands still work as before.
+
+```javascript
+const viewer = new ModelViewer('#container', {
+  models: { /* ... */ },
+  enableVR: true,
+  viewerConfig: {
+    vr: {
+      pinchMovement: true,
+      pinchMaxSpeed: 3,    // m/s with your hand at full reach
+      pinchReach: 0.18,    // metres of hand movement for full speed
+      pinchTurnGain: 1.5   // how far you turn for each degree your hands turn
+    }
+  }
+});
+viewer.belowViewer.on('vr-double-pinch', ({ hand }) => { /* your action */ });
+```
+
+- **Swim:** pinch and hold, then move that hand the way you want to go, up and down included. Further is faster; let go to stop.
+- **Turn:** pinch with both hands and turn them like a wheel laid flat.
+- **Quick pinches:** `vr-pinch` fires for each one and `vr-double-pinch` for two in a row, for the page to use.
+
+It has been tested with simulated input, not yet on a headset.
+
 ### Passing an AR Headset Around
 By default an AR session that stays hidden for 12 seconds (the headset taken off, or the system menu open) is ended, so a stuck session can't leave the page unusable. When one headset is shared, that ends the session at every hand-over. These `ar.settings` keep it:
 
