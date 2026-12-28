@@ -389,6 +389,11 @@ export class ModelViewer extends EventSystem {
       onScaleCalibration: ({ scaleFactor }) => this.scaleCurrentModelFromMeasurement(scaleFactor),
       onMeasurementChange: (change) => this.emit('measurement-changed', change)
     });
+    // One pinch of a bare hand either measures or swims, never both.
+    if (this.belowViewer.vrManager) {
+      this.belowViewer.vrManager.canHandMove = (handedness, pinchedSince) =>
+        this.measurementSystem?.allowsHandMovement(handedness, pinchedSince) ?? true;
+    }
     const update = () => this.measurementSystem && this.measurementSystem.update();
     if (this.belowViewer.onAfterRender) {
       this.belowViewer.onAfterRender(update);

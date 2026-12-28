@@ -34,8 +34,8 @@ export class VRControllers {
     this.onMovementStop = null;
     this.handsActive = false;
     this.handStates = {
-      left: { pinch: false, fist: false, direction: new THREE.Vector3() },
-      right: { pinch: false, fist: false, direction: new THREE.Vector3() }
+      left: { pinch: false, pinchedSince: null, fist: false, direction: new THREE.Vector3() },
+      right: { pinch: false, pinchedSince: null, fist: false, direction: new THREE.Vector3() }
     };
 
     this._fallbackHandedness = new Map();
@@ -60,6 +60,7 @@ export class VRControllers {
     this.handsActive = false;
     for (const state of Object.values(this.handStates)) {
       state.pinch = false;
+      state.pinchedSince = null;
       state.fist = false;
     }
   }
@@ -115,6 +116,10 @@ export class VRControllers {
       });
       // The way the hand points, in the room.
       state.direction.subVectors(indexTip, wrist).normalize();
+    }
+    for (const state of Object.values(this.handStates)) {
+      if (!state.pinch) state.pinchedSince = null;
+      else state.pinchedSince ??= performance.now();
     }
   }
   

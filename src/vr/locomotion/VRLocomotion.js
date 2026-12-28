@@ -109,7 +109,11 @@ export class VRLocomotion {
     if (session && controllers.updateHandGestures && controllers.handsActive) {
       controllers.updateHandGestures();
 
-      const hand = ['left', 'right'].map(name => controllers.handStates[name]).find(state => state.pinch);
+      // Ask about both hands: canHandMove also notes which pinches have swum.
+      const [hand] = ['left', 'right'].filter(name => {
+        const state = controllers.handStates[name];
+        return state.pinch && (!controllers.canHandMove || controllers.canHandMove(name, state.pinchedSince));
+      }).map(name => controllers.handStates[name]);
       if (hand) {
         const boost = hand.fist;
         const comfortSpeedMultiplier = this.comfortSettings.reducedMotion ? this.comfortSettings.comfortSpeed : 1.0;

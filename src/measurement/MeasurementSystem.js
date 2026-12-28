@@ -21,6 +21,9 @@ import { Line2, LineMaterial, LineGeometry } from './ThickLine.js';
  * @property {Function} [onMeasurementChange] - Callback fired when unified measurement points change
  */
 
+// Bare hands: a pinch let go before this measures, one held longer swims.
+const HAND_SWIM_DELAY_MS = 300;
+
 /**
  * MeasurementSystem - Distance measurement tools for VR and desktop
  * 
@@ -712,6 +715,7 @@ export class MeasurementSystem {
         controller.removeEventListener('selectend', this._onVRTriggerUp);
         controller.removeEventListener('ybuttondown', this._onVRYButtonDown);
         controller.removeEventListener('ybuttonup', this._onVRYButtonUp);
+        controller.removeEventListener('connected', this._onVRSourceConnected);
       });
     }
 
@@ -751,6 +755,7 @@ export class MeasurementSystem {
       this._onVRTriggerUp = this._handleVRTriggerUp.bind(this);
       this._onVRYButtonDown = this._handleVRYButtonDown.bind(this);
       this._onVRYButtonUp = this._handleVRYButtonUp.bind(this);
+      this._onVRSourceConnected = this._handleVRSourceConnected.bind(this);
     }
     if (this.controller1 && this.controller2) {
       this.controller1.addEventListener('selectstart', this._onVRTriggerDown);
@@ -761,13 +766,58 @@ export class MeasurementSystem {
       this.controller1.addEventListener('ybuttonup', this._onVRYButtonUp);
       this.controller2.addEventListener('ybuttondown', this._onVRYButtonDown);
       this.controller2.addEventListener('ybuttonup', this._onVRYButtonUp);
+      this.controller1.addEventListener('connected', this._onVRSourceConnected);
+      this.controller2.addEventListener('connected', this._onVRSourceConnected);
     }
     this.isVR = true;
     
     this.refreshMeasurementDisplayForVR();
   }
 
+  /**
+   * Whether a pinching bare hand may swim yet. While measuring is on, a quick
+   * pinch places a point and only a held one swims, so a pinch never does both.
+   * A hand holding a point to delete it stays put.
+   *
+   * @param {string} handedness - 'left' or 'right'
+   * @param {number} pinchedSince - performance.now() when the fingers met
+   * @returns {boolean}
+   */
+  allowsHandMovement(handedness, pinchedSince) {
+    if (!this.measurementAvailable || !this.measurementSystemEnabled) return true;
+    for (const { inputSource } of this._vrDeleteStates.values()) {
+      if (inputSource?.hand && inputSource.handedness === handedness) return false;
+    }
+    if (performance.now() - pinchedSince < HAND_SWIM_DELAY_MS) return false;
+    const pinch = this._getHandPinch(handedness);
+    // The headset has already called this pinch over: it was a measurement.
+    if (pinch.releasedAt >= pinchedSince) return false;
+    pinch.swam = true;
+    return true;
+  }
+
+  _getHandPinch(handedness) {
+    this._handPinches ??= {};
+    return (this._handPinches[handedness] ??= { swam: false, releasedAt: -Infinity });
+  }
+
+  // A Vision Pro pinch is aimed from between the eyes, so there is no hand
+  // position here to measure from: no marker, and no points.
+  _handleVRSourceConnected(event) {
+    const ghostSphere = this._getGhostSphereForController(event.target);
+    if (!ghostSphere) return;
+    if (event.data?.targetRayMode === 'transient-pointer') ghostSphere.layers.disableAll();
+    else ghostSphere.layers.set(0);
+  }
+
   _handleVRTriggerDown(event) {
+    if (event.data?.targetRayMode === 'transient-pointer') return;
+    if (event.data?.hand) {
+      this._getHandPinch(event.data.handedness).swam = false;
+      // A hand lost from view mid-hold never let go: don't leave it holding.
+      this._disposeVRDeleteVisual(this._vrDeleteStates.get(event.target));
+      this._vrDeleteStates.delete(event.target);
+    }
     if (!this.measurementAvailable || !this.measurementSystemEnabled) return;
 
     const controller = event.target;
@@ -778,7 +828,13 @@ export class MeasurementSystem {
   }
 
   _handleVRTriggerUp(event) {
+    if (event.data?.targetRayMode === 'transient-pointer') return;
     const controller = event.target;
+    if (event.data?.hand) {
+      const pinch = this._getHandPinch(event.data.handedness);
+      pinch.releasedAt = performance.now();
+      if (pinch.swam) return;
+    }
 
     const deleteState = this._vrDeleteStates.get(controller);
     if (deleteState) {
@@ -1430,6 +1486,7 @@ export class MeasurementSystem {
       controller.removeEventListener('selectend', this._onVRTriggerUp);
       controller.removeEventListener('ybuttondown', this._onVRYButtonDown);
       controller.removeEventListener('ybuttonup', this._onVRYButtonUp);
+      controller.removeEventListener('connected', this._onVRSourceConnected);
     });
 
     this._vrDeleteStates.forEach(state => this._disposeVRDeleteVisual(state));

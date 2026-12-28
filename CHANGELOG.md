@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Bare-hand movement in VR now works: pinch, and you swim the way that hand points. Hands were only looked for before a session existed and joint positions were read from the joint instead of the frame, so a pinch was never seen. It also now follows the way you have turned, stops when a hand is lost from view, and respects reduced motion. With `vr.pinchMovement` on, Apple Vision Pro hands leave movement to the pinch. Tested with simulated hands only so far.
+- With measuring on, one pinch of a bare hand no longer both measures and swims: a quick pinch places a point, one held for 0.3 seconds swims, and holding on a point deletes it without moving you. Controllers measure as before, and with measuring off a pinch still swims at once. Apple Vision Pro pinches no longer place measurement points at your eyes; measuring with them isn't supported yet.
 
 ## [1.9.1-soe.2] - 2026-12-20
 

@@ -69,6 +69,8 @@ export class VRManager {
       })
       : null;
     this._pinchWasMoving = false;
+    // (handedness, pinchedSince) => boolean: lets measuring hold back bare-hand swimming.
+    this.canHandMove = null;
     
     this.isVRSupported = false;
     this.isVRPresenting = false;
@@ -231,6 +233,7 @@ export class VRManager {
       // With vr.pinchMovement on, only hands that send their own select count.
       handsActive: this.vrControllers.handsActive && (!this.vrPinch || this.vrPinch.handsSelect),
       handStates: this.vrControllers.handStates,
+      canHandMove: this.canHandMove,
       updateHandGestures: this.vrControllers.updateHandGestures ? this.vrControllers.updateHandGestures.bind(this.vrControllers) : undefined
     };
     // A pinch takes over from controllers for as long as it lasts.
