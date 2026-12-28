@@ -193,7 +193,11 @@ export class BelowViewer extends EventSystem {
           passthroughEyeHeight: { type: 'number', default: null },
           seabedHeight: { type: 'number', default: null },
           surfaceDepth: { type: 'number', default: null },
-          surfaceBoat: { type: 'boolean', default: true }
+          surfaceBoat: { type: 'boolean', default: true },
+          pinchMovement: { type: 'boolean', default: false },
+          pinchMaxSpeed: { type: 'number', default: 3 },
+          pinchReach: { type: 'number', default: 0.18 },
+          pinchTurnGain: { type: 'number', default: 1.5 }
         }
       },
       ar: {
@@ -390,6 +394,12 @@ export class BelowViewer extends EventSystem {
     // API change: audio disabled by default; must be explicitly enabled
     const enableAudio = this.config.enableVRAudio === true;
     this.vrManager = new VRManager(this.renderer, this.cameraManager.camera, this.sceneManager.scene, audioPath, enableAudio, this.container, this.config);
+
+    // vr.pinchMovement: quick pinches are passed on for the page to use.
+    if (this.vrManager.vrPinch) {
+      this.vrManager.vrPinch.onTap = (pinch) => this.emit('vr-pinch', pinch);
+      this.vrManager.vrPinch.onDoubleTap = (pinch) => this.emit('vr-double-pinch', pinch);
+    }
 
     // vr.passthroughOnSeabed: show the real room while standing on the sand.
     if (this.config.vr?.passthroughOnSeabed) {
@@ -1569,6 +1579,26 @@ export class BelowViewer extends EventSystem {
    */
   isAboveSurface() {
     return this.vrSurface ? this.vrSurface.isAboveSurface() : false;
+  }
+
+  /**
+   * What the pinching hands are doing (vr.pinchMovement), or null when it is
+   * off: `pinches` (hand, tracked, offset in metres), `speed` and `turning`.
+   * @returns {Object|null}
+   */
+  getVRPinchState() {
+    return this.vrManager?.vrPinch?.getState() ?? null;
+  }
+
+  /**
+   * Tune pinch movement while it runs.
+   * @param {Object} settings
+   * @param {number} [settings.maxSpeed] - m/s with the hand at full reach
+   * @param {number} [settings.reach] - metres of hand movement for full speed
+   * @param {number} [settings.turnGain] - how far you turn for each degree the hands turn
+   */
+  setVRPinchSettings(settings) {
+    this.vrManager?.vrPinch?.setSettings(settings);
   }
 
   getVRManager() {

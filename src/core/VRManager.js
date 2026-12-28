@@ -33,6 +33,7 @@ import { VRControllers } from '../vr/core/VRControllers.js';
 import { VRTeleport } from '../vr/locomotion/VRTeleport.js';
 import { VRLocomotion } from '../vr/locomotion/VRLocomotion.js';
 import { VRAudio } from '../vr/audio/VRAudio.js';
+import { VRPinch } from '../vr/input/VRPinch.js';
 
 export class VRManager {
   /**
@@ -59,6 +60,15 @@ export class VRManager {
     this.vrTeleport = new VRTeleport(scene, camera);
     this.vrLocomotion = new VRLocomotion(camera, renderer);
     this.vrAudio = this.enableAudio ? new VRAudio() : null;
+    // vr.pinchMovement: look-and-pinch headsets (Apple Vision Pro). Off by default.
+    this.vrPinch = options.vr?.pinchMovement
+      ? new VRPinch(renderer, camera, {
+        maxSpeed: options.vr.pinchMaxSpeed,
+        reach: options.vr.pinchReach,
+        turnGain: options.vr.pinchTurnGain
+      })
+      : null;
+    this._pinchWasMoving = false;
     
     this.isVRSupported = false;
     this.isVRPresenting = false;
@@ -109,6 +119,7 @@ export class VRManager {
     this.vrControllers.camera = camera;
     this.vrTeleport.camera = camera;
     this.vrLocomotion.camera = camera;
+    if (this.vrPinch) this.vrPinch.camera = camera;
   }
 
   init() {
@@ -217,7 +228,10 @@ export class VRManager {
       handStates: this.vrControllers.handStates,
       updateHandGestures: this.vrControllers.updateHandGestures ? this.vrControllers.updateHandGestures.bind(this.vrControllers) : undefined
     };
-    this.vrLocomotion.updateMovement(deltaTime, controllers);
+    // A pinch takes over from controllers for as long as it lasts.
+    if (!this.updatePinch(deltaTime)) {
+      this.vrLocomotion.updateMovement(deltaTime, controllers);
+    }
     
     this.syncLegacyProperties();
 
@@ -228,6 +242,29 @@ export class VRManager {
     this.vrLocomotion.correctDrift();
   }
   
+
+  updatePinch(deltaTime) {
+    if (!this.vrPinch) return false;
+    const comfort = this.vrLocomotion.getComfortSettings();
+    const active = this.vrPinch.update(deltaTime, comfort.reducedMotion ? comfort.comfortSpeed : 1);
+    const moving = active && this.vrPinch.isMoving();
+    if (moving !== this._pinchWasMoving) {
+      this._pinchWasMoving = moving;
+      this.vrLocomotion.isMoving = moving;
+      if (moving) this.vrLocomotion.onMovementStart?.();
+      else this.vrLocomotion.onMovementStop?.();
+    }
+    if (moving) {
+      this.vrLocomotion.onMovementUpdate?.({
+        isMoving: true,
+        currentSpeed: this.vrPinch.velocity.length(),
+        isBoosted: false,
+        currentBoostLevel: 0
+      });
+    }
+    return active;
+  }
+
 
   syncLegacyProperties() {
     const vrStatus = this.vrCore.getVRStatus();
@@ -551,6 +588,7 @@ export class VRManager {
     this.vrCore.dispose();
     this.vrControllers.dispose();
     this.vrTeleport.dispose();
+    this.vrPinch?.dispose();
     if (this.vrAudio) {
       this.vrAudio.dispose();
     }

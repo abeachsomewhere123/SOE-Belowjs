@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Added `vr.pinchMovement` (experimental, off by default): move with look-and-pinch input on headsets without controllers, such as Apple Vision Pro. Pinch and hold, then move that hand to swim that way; pinch with both hands and turn them to turn. Includes `vr.pinchMaxSpeed`, `vr.pinchReach`, `vr.pinchTurnGain`, the `vr-pinch` and `vr-double-pinch` events, and `getVRPinchState()` and `setVRPinchSettings()` on `BelowViewer`. Tested with simulated input only so far, not on a headset.
+
 ## [1.9.1-soe.2] - 2026-12-20
 
 Southern Ocean Exploration fork. Not part of an upstream release.
