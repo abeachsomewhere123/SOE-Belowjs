@@ -10236,7 +10236,7 @@ class uh {
     this.dpvSound = null, this.dpvHighSound = null, this.ambienceSound = null, this.currentMovementSound = null, this.currentBoostSound = null, this.currentAmbienceSound = null, this.baseGainNode = null, this.boostGainNode = null, this.ambienceGainNode = null, this.soundEnabled = !1;
   }
 }
-const ph = 0.3, fh = 0.025, gh = 0.5, mh = 0.05, bh = 0.12, Dn = 0.01, Ln = {
+const ph = 0.4, fh = 0.025, gh = 0.5, mh = 0.05, bh = 0.12, Dn = 0.01, Ln = {
   maxSpeed: 3,
   // m/s with the hand at full reach
   reach: 0.18,

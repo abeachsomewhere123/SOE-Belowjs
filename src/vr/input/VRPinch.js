@@ -17,7 +17,7 @@
 
 import * as THREE from 'three';
 
-const TAP_SECONDS = 0.3;       // a pinch shorter than this, held still, is a tap
+const TAP_SECONDS = 0.4;       // a pinch shorter than this, held still, is a tap
 const TAP_TRAVEL = 0.025;      // metres
 const DOUBLE_TAP_SECONDS = 0.5; // from the end of one tap to the start of the next
 const MIN_HAND_GAP = 0.05;     // metres apart, seen from above, to read a turn
