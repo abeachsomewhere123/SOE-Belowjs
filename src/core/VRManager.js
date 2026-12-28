@@ -137,6 +137,7 @@ export class VRManager {
     this.vrCore.onSessionStart = async () => {
       this._saveCameraState();
       this.isVRPresenting = true;
+      this.vrControllers.initHands();
       if (this.vrAudio) {
         // VR button click counts as a user gesture; initialize immediately and start ambience
         const audioInitialized = await this.vrAudio.initImmediatelyForVR(this.audioPath);
@@ -151,6 +152,8 @@ export class VRManager {
 
     this.vrCore.onSessionEnd = () => {
       this.isVRPresenting = false;
+      this.vrLocomotion.stopHandMovement();
+      this.vrControllers.resetHands();
       if (this.vrAudio) {
         this.vrAudio.stopMovementSound();
         this.vrAudio.stopAmbientSound();
@@ -224,7 +227,9 @@ export class VRManager {
     const controllers = {
       ...this.vrControllers.getControllers(),
       inputSources: this.vrControllers.getInputSources(),
-      handsActive: this.vrControllers.handsActive,
+      // Vision Pro sends a pinch as its own input as well as tracking the hands.
+      // With vr.pinchMovement on, only hands that send their own select count.
+      handsActive: this.vrControllers.handsActive && (!this.vrPinch || this.vrPinch.handsSelect),
       handStates: this.vrControllers.handStates,
       updateHandGestures: this.vrControllers.updateHandGestures ? this.vrControllers.updateHandGestures.bind(this.vrControllers) : undefined
     };

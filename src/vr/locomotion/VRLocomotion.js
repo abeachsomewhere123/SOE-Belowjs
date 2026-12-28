@@ -84,14 +84,24 @@ export class VRLocomotion {
     this.teleportSystem = teleportSystem;
   }
   
+  stopHandMovement() {
+    if (!this.handMoveActive) return;
+    this.handMoveActive = false;
+    this.handMoveBoost = false;
+    this.isMoving = false;
+    if (this.onMovementStop) this.onMovementStop();
+  }
+  
   updateMovement(deltaTime, controllers) {
 
     const session = this.renderer.xr.getSession && this.renderer.xr.getSession();
     if (session && session.visibilityState !== 'visible') {
+      this.stopHandMovement();
       return;
     }
     const inputSources = controllers?.inputSources || (session ? Array.from(session.inputSources || []) : []);
     if (!inputSources || inputSources.length === 0) {
+      this.stopHandMovement();
       return;
     }
 
@@ -99,44 +109,33 @@ export class VRLocomotion {
     if (session && controllers.updateHandGestures && controllers.handsActive) {
       controllers.updateHandGestures();
 
-      let handUsed = null;
-      const moveDir = new THREE.Vector3();
-      let boost = false;
-      for (const hand of ['left', 'right']) {
-        if (controllers.handStates[hand].pinch) {
-          handUsed = hand;
-          moveDir.copy(controllers.handStates[hand].direction);
-          boost = controllers.handStates[hand].fist;
-          break;
-        }
-      }
-      if (handUsed) {
+      const hand = ['left', 'right'].map(name => controllers.handStates[name]).find(state => state.pinch);
+      if (hand) {
+        const boost = hand.fist;
+        const comfortSpeedMultiplier = this.comfortSettings.reducedMotion ? this.comfortSettings.comfortSpeed : 1.0;
+        const wasMoving = this.handMoveActive;
 
+        // The hand is tracked in the room, and the rig turns the room.
+        const rig = this.camera.parent || this.camera;
+        this.handMoveDirection.copy(hand.direction).applyQuaternion(rig.quaternion);
         this.handMoveActive = true;
         this.handMoveBoost = boost;
-        this.handMoveDirection.copy(moveDir);
 
-        const rig = this.camera.parent || this.camera;
-        const speed = this.MOVE_SPEED * (boost ? 3 : 1) * deltaTime;
-        rig.position.addScaledVector(moveDir, speed);
+        const speed = this.MOVE_SPEED * (boost ? 3 : 1) * comfortSpeedMultiplier * deltaTime;
+        rig.position.addScaledVector(this.handMoveDirection, speed);
         this.isMoving = true;
 
-        if (this.onMovementStart && !this._wasMoving) this.onMovementStart();
+        if (this.onMovementStart && !wasMoving) this.onMovementStart();
         if (this.onMovementUpdate) this.onMovementUpdate({
           isMoving: true,
           currentSpeed: this.MOVE_SPEED,
           isBoosted: boost,
           currentBoostLevel: boost ? 1 : 0
         });
-        this._wasMoving = true;
         return; // Skip controller-based movement if hand is active
-      } else {
-        if (this.handMoveActive && this.onMovementStop) this.onMovementStop();
-        this.handMoveActive = false;
-        this.isMoving = false;
-        this._wasMoving = false;
       }
     }
+    this.stopHandMovement();
 
 
     const rig = this.camera.parent || this.camera;

@@ -45,13 +45,23 @@ export class VRControllers {
     this.initControllers();
     this.initHands();
   }
+  // Hands belong to a session, so this has to run each time one starts.
   initHands() {
+    this.resetHands();
     const session = this.renderer.xr.getSession && this.renderer.xr.getSession();
     if (!session) return;
     session.addEventListener('inputsourceschange', () => {
       this.checkHandsActive();
     });
     this.checkHandsActive();
+  }
+
+  resetHands() {
+    this.handsActive = false;
+    for (const state of Object.values(this.handStates)) {
+      state.pinch = false;
+      state.fist = false;
+    }
   }
 
   checkHandsActive() {
@@ -66,45 +76,45 @@ export class VRControllers {
     this.handsActive = handsFound;
   }
 
+  /**
+   * Where a hand joint is in the room, or null when the headset can't see it.
+   * A joint is only a space: its position comes from the current frame.
+   */
+  getJointPosition(inputSource, jointName) {
+    const joint = inputSource.hand.get(jointName);
+    const frame = this.renderer.xr.getFrame && this.renderer.xr.getFrame();
+    const referenceSpace = this.renderer.xr.getReferenceSpace && this.renderer.xr.getReferenceSpace();
+    if (!joint || !frame || !frame.getJointPose || !referenceSpace) return null;
+    const pose = frame.getJointPose(joint, referenceSpace);
+    if (!pose) return null;
+    const { x, y, z } = pose.transform.position;
+    return new THREE.Vector3(x, y, z);
+  }
+
   updateHandGestures() {
     const session = this.renderer.xr.getSession && this.renderer.xr.getSession();
     if (!session) return;
+    // A hand that has gone must not be left pinching.
+    for (const state of Object.values(this.handStates)) {
+      state.pinch = false;
+      state.fist = false;
+    }
     for (const inputSource of session.inputSources) {
-      if (inputSource.hand && inputSource.handedness) {
-        const hand = inputSource.handedness;
-        const thumbTip = inputSource.hand.get('thumb-tip');
-        const indexTip = inputSource.hand.get('index-finger-tip');
-        if (!thumbTip || !indexTip || !thumbTip.transform || !indexTip.transform) {
-          this.handStates[hand].pinch = false;
-        } else {
-          const thumbPos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(thumbTip.transform.matrix));
-          const indexPos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(indexTip.transform.matrix));
-          const pinchDist = thumbPos.distanceTo(indexPos);
-          this.handStates[hand].pinch = pinchDist < 0.025;
-        }
-        let fist = true;
-        const palm = inputSource.hand.get('wrist');
-        if (palm && palm.transform) {
-          const palmPos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(palm.transform.matrix));
-          for (const tipName of ['index-finger-tip','middle-finger-tip','ring-finger-tip','pinky-finger-tip']) {
-            const tip = inputSource.hand.get(tipName);
-            if (!tip || !tip.transform) {
-              fist = false;
-              continue;
-            }
-            const tipPos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(tip.transform.matrix));
-            if (tipPos.distanceTo(palmPos) > 0.045) fist = false;
-          }
-        } else {
-          fist = false;
-        }
-        this.handStates[hand].fist = fist;
-        if (indexTip && palm && indexTip.transform && palm.transform) {
-          const palmPos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(palm.transform.matrix));
-          const indexPos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(indexTip.transform.matrix));
-          this.handStates[hand].direction = new THREE.Vector3().subVectors(indexPos, palmPos).normalize();
-        }
-      }
+      const state = inputSource.hand && this.handStates[inputSource.handedness];
+      if (!state) continue;
+
+      const thumbTip = this.getJointPosition(inputSource, 'thumb-tip');
+      const indexTip = this.getJointPosition(inputSource, 'index-finger-tip');
+      const wrist = this.getJointPosition(inputSource, 'wrist');
+      if (!thumbTip || !indexTip || !wrist) continue;
+
+      state.pinch = thumbTip.distanceTo(indexTip) < 0.025;
+      state.fist = ['index-finger-tip', 'middle-finger-tip', 'ring-finger-tip', 'pinky-finger-tip'].every(tipName => {
+        const tip = this.getJointPosition(inputSource, tipName);
+        return tip && tip.distanceTo(wrist) <= 0.045;
+      });
+      // The way the hand points, in the room.
+      state.direction.subVectors(indexTip, wrist).normalize();
     }
   }
   

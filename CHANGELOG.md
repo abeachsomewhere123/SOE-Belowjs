@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Added `vr.pinchMovement` (experimental, off by default): move with look-and-pinch input on headsets without controllers, such as Apple Vision Pro. Pinch and hold, then move that hand to swim that way; pinch with both hands and turn them to turn. Includes `vr.pinchMaxSpeed`, `vr.pinchReach`, `vr.pinchTurnGain`, the `vr-pinch` and `vr-double-pinch` events, and `getVRPinchState()` and `setVRPinchSettings()` on `BelowViewer`. Tested with simulated input only so far, not on a headset.
 
+### Fixed
+- Bare-hand movement in VR now works: pinch, and you swim the way that hand points. Hands were only looked for before a session existed and joint positions were read from the joint instead of the frame, so a pinch was never seen. It also now follows the way you have turned, stops when a hand is lost from view, and respects reduced motion. With `vr.pinchMovement` on, Apple Vision Pro hands leave movement to the pinch. Tested with simulated hands only so far.
+
 ## [1.9.1-soe.2] - 2026-12-20
 
 Southern Ocean Exploration fork. Not part of an upstream release.

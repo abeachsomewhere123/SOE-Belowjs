@@ -47,6 +47,7 @@ export class VRPinch {
     this.onDoubleTap = null;
 
     this.session = null;
+    this.handsSelect = false;      // tracked hands that pinch for themselves (Quest)
     this.pinches = new Map();      // XRInputSource -> pinch, oldest first
     this.velocity = new THREE.Vector3();   // in the room, not the scene
     this.turning = false;
@@ -156,6 +157,7 @@ export class VRPinch {
       this.session.removeEventListener('inputsourceschange', this._onSourcesChange);
     }
     this.session = null;
+    this.handsSelect = false;
     this._reset();
   }
 
@@ -168,6 +170,7 @@ export class VRPinch {
   }
 
   _pinchStart(source) {
+    if (source?.hand) this.handsSelect = true;
     if (source?.targetRayMode !== 'transient-pointer') return;
     const both = this.pinches.size > 0;
     this.pinches.set(source, {
